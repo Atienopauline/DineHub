@@ -8,7 +8,7 @@ class OrderItemInline(admin.TabularInline):
     extra = 0
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ("id", "customer", "full_name", "total", "status", "payment_method", "created_at")
+    list_display = ("id", "customer", "full_name", "total", "status", "payment_method", "created_at","payment_status")
     list_filter = ("status", "payment_method", "created_at")
     inlines = [OrderItemInline]
 admin.site.register(Reservation)

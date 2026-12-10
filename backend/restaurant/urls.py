@@ -1,6 +1,16 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from .views import RegisterView, login_view, CategoryViewSet, FoodViewSet, OrderViewSet, ReservationViewSet, ReviewViewSet, dashboard_stats
+from .views import (
+    CategoryViewSet,
+    FoodViewSet,
+    OrderViewSet,
+    RegisterView,
+    ReservationViewSet,
+    ReviewViewSet,
+    dashboard_stats,
+    login_view,
+    mpesa_callback,
+)
 
 router = DefaultRouter()
 router.register("categories", CategoryViewSet)
@@ -13,5 +23,6 @@ urlpatterns = [
     path("register/", RegisterView.as_view()),
     path("login/", login_view),
     path("dashboard-stats/", dashboard_stats),
+    path("payments/mpesa/callback/", mpesa_callback, name="mpesa-callback"),
     path("", include(router.urls)),
 ]
